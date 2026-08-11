@@ -1,0 +1,12 @@
+Sample Public Document - TCET BE Project Guidelines
+
+Title: AI-Driven Secure Data Sanitization System for Data Remanence Prevention and NIST SP 800-88 Compliance
+Department: Computer Science & Engineering (Cybersecurity)
+Institute: Thakur College of Engineering & Technology (TCET), Mumbai
+
+Overview:
+Data sanitization is a critical aspect of cybersecurity lifecycle management.
+This project implements zero fill, DoD 5220.22-M multi-pass overwriting, and cryptographic erasure algorithms.
+
+Status: Public / Low Sensitivity Document
+No confidential credentials or PII contained within this file.

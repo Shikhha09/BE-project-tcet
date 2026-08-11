@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Driven Secure Data Sanitization System | NIST SP 800-88 Compliance</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Header & Branding -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="logo-badge">
+          <i data-lucide="shield-alert" class="logo-icon"></i>
+        </div>
+        <div class="brand-text">
+          <h1>AI-Driven Secure Data Sanitization System</h1>
+          <p class="subtitle">Data Remanence Prevention & NIST SP 800-88 Compliance | TCET CSE (Cybersecurity)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-pill status-active">
+          <span class="pulse-dot"></span> System Operational
+        </span>
+        <button class="btn btn-secondary btn-sm" id="btn-history-top" onclick="showModule(5)">
+          <i data-lucide="file-text"></i> Audit Logs
+        </button>
+      </div>
+    </header>
+
+    <!-- 5-Module Stepper Navigation Bar -->
+    <nav class="stepper-nav">
+      <div class="step-item active" id="step-nav-1" onclick="showModule(1)">
+        <div class="step-number">1</div>
+        <div class="step-label">Target Media</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-item" id="step-nav-2" onclick="showModule(2)">
+        <div class="step-number">2</div>
+        <div class="step-label">AI Classification</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-item" id="step-nav-3" onclick="showModule(3)">
+        <div class="step-number">3</div>
+        <div class="step-label">Sanitization Engine</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-item" id="step-nav-4" onclick="showModule(4)">
+        <div class="step-number">4</div>
+        <div class="step-label">Verification & Hex</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-item" id="step-nav-5" onclick="showModule(5)">
+        <div class="step-number">5</div>
+        <div class="step-label">Audit Certificate</div>
+      </div>
+    </nav>
+
+    <!-- Main Dynamic Content Workspace -->
+    <main class="workspace">
+
+      <!-- ================= MODULE 1: Target Media Selection ================= -->
+      <section class="module-card active" id="module-1">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="hard-drive"></i>
+            <h2>Module 1: Select Target Media & File Sandbox</h2>
+          </div>
+          <p class="card-desc">Select a target storage device, sample dataset, or upload a file to sanitize under NIST SP 800-88 guidelines.</p>
+        </div>
+
+        <div class="grid-2col">
+          <!-- Target Selection Form -->
+          <div class="form-panel">
+            <div class="form-group">
+              <label><i data-lucide="folder"></i> Available Target Files & Virtual Volumes</label>
+              <div class="target-list" id="target-list-container">
+                <div class="loading-spinner"><i data-lucide="loader"></i> Loading targets...</div>
+              </div>
+            </div>
+
+            <div class="form-group margin-top">
+              <label><i data-lucide="cpu"></i> Target Storage Media Type</label>
+              <div class="media-type-selector">
+                <label class="media-option">
+                  <input type="radio" name="media_type" value="HDD" checked>
+                  <span class="media-box">
+                    <i data-lucide="disc"></i>
+                    <span class="m-title">HDD (Magnetic)</span>
+                    <span class="m-sub">Rotational Platter</span>
+                  </span>
+                </label>
+                <label class="media-option">
+                  <input type="radio" name="media_type" value="SSD">
+                  <span class="media-box">
+                    <i data-lucide="cpu"></i>
+                    <span class="m-title">SSD (Flash)</span>
+                    <span class="m-sub">NVMe / Solid State</span>
+                  </span>
+                </label>
+                <label class="media-option">
+                  <input type="radio" name="media_type" value="USB">
+                  <span class="media-box">
+                    <i data-lucide="usb"></i>
+                    <span class="m-title">USB Drive</span>
+                    <span class="m-sub">Flash Thumb Drive</span>
+                  </span>
+                </label>
+                <label class="media-option">
+                  <input type="radio" name="media_type" value="ENCRYPTED_VOLUME">
+                  <span class="media-box">
+                    <i data-lucide="lock"></i>
+                    <span class="m-title">Encrypted Vol</span>
+                    <span class="m-sub">LUKS / BitLocker</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Upload Custom File -->
+            <div class="form-group margin-top">
+              <label><i data-lucide="upload-cloud"></i> Upload Custom Target File</label>
+              <div class="file-dropzone" id="dropzone">
+                <input type="file" id="file-input" class="hidden-file-input">
+                <i data-lucide="file-plus" class="upload-icon"></i>
+                <p>Drag & drop target file here, or <span class="highlight">browse</span></p>
+                <span class="drop-sub">Upload text, logs, data dumps, or binary containers</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary btn-lg" id="btn-start-scan" onclick="runAIScan()">
+                <i data-lucide="search"></i> Run AI Content Scan & Classification
+              </button>
+            </div>
+          </div>
+
+          <!-- Info / NIST Reference Panel -->
+          <div class="info-panel">
+            <div class="panel-box">
+              <h3><i data-lucide="shield-check"></i> NIST SP 800-88 Rev. 1 Overview</h3>
+              <p>Media sanitization refers to the process that renders access to target data on media infeasible for a given level of effort.</p>
+              <ul class="nist-bullets">
+                <li><strong class="text-blue">Clear:</strong> Overwrite user-addressable storage locations with non-sensitive data (Zero Fill, Multi-pass).</li>
+                <li><strong class="text-emerald">Purge:</strong> Execute physical/logical techniques (Cryptographic Erase) that make target data recovery infeasible using state-of-the-art laboratory techniques.</li>
+                <li><strong class="text-amber">Destroy:</strong> Documented physical destruction of storage media.</li>
+              </ul>
+            </div>
+
+            <div class="panel-box margin-top warning-border">
+              <h3><i data-lucide="alert-triangle"></i> Data Remanence Risk</h3>
+              <p>Standard file deletion or quick formatting only removes index pointers, leaving residual data sectors accessible via forensic recovery tools like Autopsy, Scalpel, or PhotoRec.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 2: AI Classification ================= -->
+      <section class="module-card" id="module-2">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="brain-circuit"></i>
+            <h2>Module 2: AI Classification & NIST Recommendation</h2>
+          </div>
+          <p class="card-desc">NLP/ML scans target contents for sensitive entities (PII, credentials, financial data) and computes optimal sanitization parameters.</p>
+        </div>
+
+        <div id="scan-results-container">
+          <div class="empty-state">
+            <i data-lucide="scan-line" class="empty-icon"></i>
+            <p>No target scanned yet. Please select a target in Module 1 and click <strong>"Run AI Content Scan"</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 3: Sanitization Engine ================= -->
+      <section class="module-card" id="module-3">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="flame"></i>
+            <h2>Module 3: Sanitization Engine Execution</h2>
+          </div>
+          <p class="card-desc">Executes low-level overwriting algorithms or cryptographic key shredding with real-time sector visualizer.</p>
+        </div>
+
+        <div id="sanitization-execution-container">
+          <div class="empty-state">
+            <i data-lucide="shield-alert" class="empty-icon"></i>
+            <p>Please complete AI classification in Module 2 before launching sanitization.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 4: Verification & Hex ================= -->
+      <section class="module-card" id="module-4">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="binary"></i>
+            <h2>Module 4: Cryptographic Verification & Hex Forensics</h2>
+          </div>
+          <p class="card-desc">Forensic verification of post-wipe SHA-256 cryptographic hashes and raw byte inspector proving 0% remanence.</p>
+        </div>
+
+        <div id="verification-container">
+          <div class="empty-state">
+            <i data-lucide="fingerprint" class="empty-icon"></i>
+            <p>No active sanitization session verified yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 5: Audit Certificates ================= -->
+      <section class="module-card" id="module-5">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="award"></i>
+            <h2>Module 5: Compliance Certificates & Audit Log</h2>
+          </div>
+          <p class="card-desc">Generate official downloadable NIST SP 800-88 compliance certificates and inspect historic audit trail.</p>
+        </div>
+
+        <div class="module-5-content">
+          <div class="certificate-banner-box" id="latest-cert-box" style="display:none;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="history-table-container margin-top">
+            <h3><i data-lucide="history"></i> Persistent Audit Trail Database</h3>
+            <div class="table-responsive">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Cert ID</th>
+                    <th>Timestamp</th>
+                    <th>Target Device / File</th>
+                    <th>Sensitivity</th>
+                    <th>Sanitization Method</th>
+                    <th>NIST Category</th>
+                    <th>Verification</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody">
+                  <tr><td colspan="8" class="text-center">Loading audit history...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>BE Project 2026-27 (Odd) | <strong>AI-Driven Secure Data Sanitization System</strong></p>
+      <p>Developed by Shikha Gupta (10), Prem Jaiswal (15), Jiya Kaul (17) | Guide: Dr. Vidyadhari R. Singh</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

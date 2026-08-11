@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "AI-Driven Secure Data Sanitization API Collection",
+    "description": "Postman API Collection for testing Spring Boot 3 Backend and FastAPI Python AI Service endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Admin Login (Spring Security JWT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "FastAPI AI Microservice - Content Scan",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Confidential PII: Aadhaar 4891 2049 8812, SSN 666-42-9102, Credit Card 4532 8192 0192 8471\",\n  \"media_type\": \"HDD\",\n  \"filename\": \"test_document.txt\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/scan",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "scan"]
+        }
+      }
+    },
+    {
+      "name": "Spring Boot - List Target Devices",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/sanitization/targets",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "sanitization", "targets"]
+        }
+      }
+    },
+    {
+      "name": "Spring Boot - Execute DoD 5220.22-M Overwrite",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"sess_demo\",\n  \"method\": \"DoD 5220.22-M\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/sanitization/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "sanitization", "execute"]
+        }
+      }
+    }
+  ]
+}

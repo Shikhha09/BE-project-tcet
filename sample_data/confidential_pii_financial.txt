@@ -1,0 +1,27 @@
+CONFIDENTIAL FINANCIAL & CUSTOMER PII RECORDS
+RESTRICTED ACCESS - INTERNAL USE ONLY - TRADE SECRET
+
+Executive Summary:
+This repository contains sensitive customer identities, financial balances, and production cloud infrastructure API credentials.
+
+1. Customer Personal Identifiable Information (PII):
+- Aadhaar Number: 4891 2049 8812
+- Social Security Number (SSN): 666-42-9102
+- Passport Number: Z9182301
+- Primary Email: customer.vip@secure-corp.com
+- Contact Phone: +1 (555) 234-5678
+
+2. Payment Card & Financial Data:
+- Primary Visa Credit Card: 4532 8192 0192 8471
+- Card Security Code: 849
+- Master Account Balance: $4,850,200.00 USD
+- Salary Details: Senior Cybersecurity Engineer - $185,000 / year
+
+3. Production Cloud Credentials & API Keys:
+- AWS Master API Key: AKIAIOSFODNN7EXAMPLE
+- Github Personal Access Token: ghp_aB1c2D3e4F5g6H7i8J9k0L1m2N3o4P5q6R7s
+- Production Database Password: password=AdminSecretKey_2026!
+
+-----BEGIN RSA PRIVATE KEY-----
+MIIEowIBAAKCAQEAz3V8Q3K9sW...[SIMULATED ENCRYPTED RSA PRIVATE KEY]...
+-----END RSA PRIVATE KEY-----
